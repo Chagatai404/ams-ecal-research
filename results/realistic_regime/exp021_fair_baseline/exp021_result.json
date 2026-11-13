@@ -1,0 +1,232 @@
+{
+ "experiment": "EXP-021",
+ "label": "EXPLORATORY / DEVELOPMENT; the hard subset was already examined in EXP-018/EXP-019; not confirmatory",
+ "delta_min": 0.01,
+ "primary_confidence": 0.975,
+ "feature_sets": {
+  "B0": "the 24 EXP-018/EXP-019 conventional variables",
+  "B0_plus": "B0 + ['x_front_width', 'x_front_core', 'x_back_width', 'x_back_core', 'y_front_width', 'y_front_core', 'y_back_width', 'y_back_core']",
+  "B1": "B0_plus + concentration at the calibration-selected scale (mm): 18",
+  "B2": "B0_plus + concentration at all scales: [9, 18, 36, 72]"
+ },
+ "hard_subset": {
+  "electron": 448,
+  "proton_interacting": 640
+ },
+ "calibration_main_split": {
+  "electron": {
+   "calibration": 224,
+   "main": 224
+  },
+  "proton_interacting": {
+   "calibration": 320,
+   "main": 320
+  }
+ },
+ "scale_calibration": {
+  "mean_log_loss_by_scale": {
+   "9": 0.046952667438252875,
+   "18": 0.046424289853433415,
+   "36": 0.04786492367534216,
+   "72": 0.04676156319523027
+  },
+  "selected_scale_mm": 18
+ },
+ "residual_screen": {
+  "feature_names": [
+   "x_front_conc9",
+   "x_back_conc9",
+   "y_front_conc9",
+   "y_back_conc9",
+   "x_front_conc18",
+   "x_back_conc18",
+   "y_front_conc18",
+   "y_back_conc18",
+   "x_front_conc36",
+   "x_back_conc36",
+   "y_front_conc36",
+   "y_back_conc36",
+   "x_front_conc72",
+   "x_back_conc72",
+   "y_front_conc72",
+   "y_back_conc72"
+  ],
+  "ks_distance": [
+   0.07946428571428565,
+   0.11294642857142856,
+   0.06964285714285717,
+   0.10357142857142865,
+   0.09151785714285715,
+   0.12098214285714293,
+   0.12276785714285714,
+   0.11517857142857144,
+   0.16160714285714284,
+   0.13705357142857144,
+   0.19241071428571432,
+   0.11026785714285714,
+   0.19732142857142856,
+   0.18258928571428568,
+   0.25,
+   0.16919642857142858
+  ],
+  "p_value_raw": [
+   0.3553223388305847,
+   0.06796601699150424,
+   0.5112443778110944,
+   0.11444277861069466,
+   0.18990504747626186,
+   0.04297851074462768,
+   0.034482758620689655,
+   0.05647176411794103,
+   0.0014992503748125937,
+   0.013493253373313344,
+   0.0004997501249375312,
+   0.06896551724137931,
+   0.0004997501249375312,
+   0.0009995002498750624,
+   0.0004997501249375312,
+   0.0014992503748125937
+  ],
+  "p_value_holm": [
+   0.7106446776611695,
+   0.4077961019490255,
+   0.7106446776611695,
+   0.4577711144427786,
+   0.5697151424287856,
+   0.34382808595702147,
+   0.3103448275862069,
+   0.39530234882558724,
+   0.017991004497751123,
+   0.13493253373313344,
+   0.0079960019990005,
+   0.4077961019490255,
+   0.0079960019990005,
+   0.012993503248375811,
+   0.0079960019990005,
+   0.017991004497751123
+  ],
+  "any_significant_holm_0_05": true,
+  "reading": "residual class information present"
+ },
+ "comparisons": {
+  "B2_minus_B0plus": {
+   "base": "B0_plus",
+   "other": "B2",
+   "mean_logloss_base": 0.05825216101267573,
+   "mean_logloss_other": 0.05889911277663632,
+   "interval": {
+    "mean": 0.0006469517639605896,
+    "s2": 0.00011794991037082497,
+    "ratio_n_test_over_n_train": 0.25,
+    "variance_of_mean": 3.0666976696414495e-05,
+    "standard_error": 0.005537777234271391,
+    "degrees_of_freedom": 99,
+    "t_quantile": 2.2760034747512745,
+    "lower": -0.0119570484636396,
+    "upper": 0.013250951991560778,
+    "half_width": 0.01260400022760019
+   },
+   "confidence": 0.975,
+   "reading": {
+    "outcome": "inconclusive at delta_min"
+   }
+  },
+  "B2_minus_B1": {
+   "base": "B1",
+   "other": "B2",
+   "mean_logloss_base": 0.05824254813800545,
+   "mean_logloss_other": 0.05889911277663632,
+   "interval": {
+    "mean": 0.0006565646386308657,
+    "s2": 6.0102125678958155e-05,
+    "ratio_n_test_over_n_train": 0.25,
+    "variance_of_mean": 1.562655267652912e-05,
+    "standard_error": 0.003953043470103652,
+    "degrees_of_freedom": 99,
+    "t_quantile": 2.2760034747512745,
+    "lower": -0.008340576035167883,
+    "upper": 0.009653705312429614,
+    "half_width": 0.008997140673798748
+   },
+   "confidence": 0.975,
+   "reading": {
+    "outcome": "no gain as large as delta_min"
+   }
+  },
+  "B0plus_minus_B0": {
+   "base": "B0",
+   "other": "B0_plus",
+   "mean_logloss_base": 0.07380568875873754,
+   "mean_logloss_other": 0.05825216101267573,
+   "interval": {
+    "mean": -0.015553527746061805,
+    "s2": 0.001993167320439179,
+    "ratio_n_test_over_n_train": 0.25,
+    "variance_of_mean": 0.0005182235033141866,
+    "standard_error": 0.022764522909874185,
+    "degrees_of_freedom": 99,
+    "t_quantile": 1.984216951586417,
+    "lower": -0.06072327999861151,
+    "upper": 0.029616224506487897,
+    "half_width": 0.045169752252549704
+   },
+   "confidence": 0.95,
+   "reading": {
+    "outcome": "inconclusive at delta_min"
+   }
+  },
+  "B2perm_minus_B0plus": {
+   "base": "B0_plus",
+   "other": "B2_perm",
+   "mean_logloss_base": 0.05825216101267573,
+   "mean_logloss_other": 0.057993419171464104,
+   "interval": {
+    "mean": -0.00025874184121161685,
+    "s2": 4.313124556289089e-05,
+    "ratio_n_test_over_n_train": 0.25,
+    "variance_of_mean": 1.121412384635163e-05,
+    "standard_error": 0.003348749594453373,
+    "degrees_of_freedom": 99,
+    "t_quantile": 1.984216951586417,
+    "lower": -0.0069033875531441385,
+    "upper": 0.006385903870720905,
+    "half_width": 0.006644645711932522
+   },
+   "confidence": 0.95,
+   "reading": {
+    "outcome": "no gain as large as delta_min"
+   }
+  }
+ },
+ "same_class_null": {
+  "n_electrons": 224,
+  "pseudo_class_sizes": [
+   112,
+   112
+  ],
+  "standard_error_null": 0.03866184838323387,
+  "auc_per_repeat": {
+   "A": [
+    0.48931760204081637,
+    0.501594387755102,
+    0.49864477040816324,
+    0.4997608418367347,
+    0.4551977040816327
+   ],
+   "B": [
+    0.5406568877551021,
+    0.5228794642857143,
+    0.45424107142857145,
+    0.48485331632653056,
+    0.4810267857142857
+   ]
+  },
+  "auc_mean": {
+   "A": 0.48890306122448984,
+   "B": 0.49673150510204084
+  },
+  "max_abs_deviation_in_standard_errors": 1.1835680518387321,
+  "passed": true
+ },
+ "seconds": 1120.9
+}

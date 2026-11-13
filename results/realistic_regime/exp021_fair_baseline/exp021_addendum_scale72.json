@@ -1,0 +1,100 @@
+{
+ "experiment": "EXP-021 addendum",
+ "label": "EXPLORATORY; post hoc, decided after seeing the primary residual screen; descriptive only",
+ "scale_mm_used_for_B1": 72,
+ "main_sample": {
+  "electron": 224,
+  "proton_interacting": 320
+ },
+ "comparisons": {
+  "B2_minus_B0plus": {
+   "base": "B0_plus",
+   "other": "B2",
+   "mean_logloss_base": 0.0564100708940852,
+   "mean_logloss_other": 0.057673130921471666,
+   "interval": {
+    "mean": 0.001263060027386479,
+    "s2": 0.000146591864876374,
+    "ratio_n_test_over_n_train": 0.25,
+    "variance_of_mean": 3.811388486785724e-05,
+    "standard_error": 0.006173644374909948,
+    "degrees_of_freedom": 99,
+    "t_quantile": 2.2760034747512745,
+    "lower": -0.012788176021787225,
+    "upper": 0.015314296076560182,
+    "half_width": 0.014051236049173703
+   },
+   "confidence": 0.975,
+   "reading": {
+    "outcome": "inconclusive at delta_min"
+   }
+  },
+  "B2_minus_B1": {
+   "base": "B1",
+   "other": "B2",
+   "mean_logloss_base": 0.05751856775059897,
+   "mean_logloss_other": 0.057673130921471666,
+   "interval": {
+    "mean": 0.0001545631708726923,
+    "s2": 9.851111021350787e-05,
+    "ratio_n_test_over_n_train": 0.25,
+    "variance_of_mean": 2.5612888655512046e-05,
+    "standard_error": 0.005060917768104126,
+    "degrees_of_freedom": 99,
+    "t_quantile": 2.2760034747512745,
+    "lower": -0.011364103254762763,
+    "upper": 0.011673229596508149,
+    "half_width": 0.011518666425635456
+   },
+   "confidence": 0.975,
+   "reading": {
+    "outcome": "inconclusive at delta_min"
+   }
+  },
+  "B0plus_minus_B0": {
+   "base": "B0",
+   "other": "B0_plus",
+   "mean_logloss_base": 0.07148379224722774,
+   "mean_logloss_other": 0.0564100708940852,
+   "interval": {
+    "mean": -0.01507372135314256,
+    "s2": 0.0017919105552200328,
+    "ratio_n_test_over_n_train": 0.25,
+    "variance_of_mean": 0.00046589674435720856,
+    "standard_error": 0.02158464139978259,
+    "degrees_of_freedom": 99,
+    "t_quantile": 1.984216951586417,
+    "lower": -0.057902332712505146,
+    "upper": 0.027754890006220022,
+    "half_width": 0.042828611359362584
+   },
+   "confidence": 0.95,
+   "reading": {
+    "outcome": "inconclusive at delta_min"
+   }
+  },
+  "B2perm_minus_B0plus": {
+   "base": "B0_plus",
+   "other": "B2_perm",
+   "mean_logloss_base": 0.0564100708940852,
+   "mean_logloss_other": 0.05735886680170012,
+   "interval": {
+    "mean": 0.0009487959076149152,
+    "s2": 6.571421008482859e-05,
+    "ratio_n_test_over_n_train": 0.25,
+    "variance_of_mean": 1.7085694622055435e-05,
+    "standard_error": 0.004133484561729417,
+    "degrees_of_freedom": 99,
+    "t_quantile": 1.984216951586417,
+    "lower": -0.007252934228889345,
+    "upper": 0.009150526044119176,
+    "half_width": 0.00820173013650426
+   },
+   "confidence": 0.95,
+   "reading": {
+    "outcome": "no gain as large as delta_min"
+   }
+  }
+ },
+ "seconds": 661.0
+}

@@ -4,6 +4,20 @@ _Consolidated 2026-10-21; updated 2026-10-22 (R-A round, EXP-010, EXP-011 pilot)
 
 _Design and evidence records behind each item are in the Obsidian vault, `01 Projects/AMS ECAL QML/Research Records/` (names in brackets below)._
 
+## 0c. State after 2026-11-13: the fractal question (EXP-020) and the fair baseline (EXP-021)
+
+Researcher's direction, 2026-11-13: Experiment A (are EM showers fractal?) is the priority; stop developing more detailed simulations; prepare tangible results for the physicists' meeting next week; a fractal-specific ML architecture is planned later, so the hypothesis must be proved or disproved. Results and the retraction are in `COMPLETED_WORK.md` 4.8.
+
+**Where it stands.** On existing Geant4 events, nothing establishes structure beyond the smooth shower envelope (the first positive reading came from the null itself and was retracted), and 3 mm voxels cannot test a scaling law for shower-sized objects at all. "Disproved" is NOT the reading: the test as built cannot decide. A fractal-specific architecture has no supporting evidence from this simulation yet.
+
+**DECIDE (each is the researcher's call; nothing is running):**
+1. **A null without within-ring gradient** (analysis only, existing events, hours): either azimuth-only repositioning at each deposit's own radius, or a per-event energy- and occupancy-matched smooth reference. Without it, Q1 stays undecidable.
+2. **A cluster-preserving null** (move connected clusters, not single voxels), to separate trivial track contiguity from hierarchical branching, which is what "fractal" would mean here.
+3. **A planted control that keeps each deposit's energy attached** and reports its realised contrast, so a power statement becomes possible.
+4. **Sub-millimetre truth scoring** (a simulation change, outside the current "no more simulation development" direction): the only way to widen the scale range below 9 mm, where a scaling law could in principle be seen.
+5. **EXP-021 next step, if any:** a confirmatory residual screen on fresh events, with the scale fixed in advance at 72 mm; and a population that is not near-separable by B0+ (the question for the AMS group about an accepted evaluation sample still stands, 0b item 9).
+6. **For the meeting:** what can be presented is the method, the calibration that rules out a scaling-law test at this resolution, and the null-leakage lesson. The figures are `results/em_scaling/exp020_fig_null_leakage.png`, `exp020_fig_local_slopes_rung2.png` and the rung-0b calibration; the earlier "structure detected" figures sent on 2026-11-13 are superseded.
+
 ## 0. State after 2026-11-09 and the next steps (presentation Thursday 2026-11-12)
 
 **Where it stands (details and numbers in `COMPLETED_WORK.md` section 4.7; quoted decisions in Research OS record `realistic-regime-multiscale`; branch `realistic-regime-pilot`, pushed).** Realistic-regime Geant4 option built and checked; EXP-015 pilot produced (1,500 electrons, 6,000 protons) and analysed: the pre-stated matching was not testable, the post-hoc pooled matching shows D1/D2 (not D0) differences at equal occupied cells and scintillator energy that survive photoelectron smearing (EXPLORATORY). EXP-016: 3D estimator usable at 27-160 mm, matching on occupancy and deposit insufficient for P1. EXP-017: our Geant4 matches the AMS MC without saturation within 3%; effective per-fibre saturation e_s = 260 MeV (shape off by 4-6% at 200-400 GeV). The Win32 event display does not draw interactively (offscreen PNG works). **EXP-018** (registered 15f2e58a0b3d34d3, commit 9ecd16a): on the matched hard subset (191 electrons, 206 protons, mostly 0.4-4 TeV) D0/D1/D2 added **nothing** to 24 conventional variables: log-loss change +0.0065, 95% interval -0.0065 to +0.0195. The controls passed. The interval excludes gains larger than about 0.0065 in log-loss (a gain is minus the change, so the lower limit bounds it); smaller gains remain possible. This is a low-power null, not a demonstration of no information (`COMPLETED_WORK.md` 4.7).
