@@ -4,6 +4,14 @@ _Consolidated 2026-10-21; updated 2026-10-22 (R-A round, EXP-010, EXP-011 pilot)
 
 _Design and evidence records behind each item are in the Obsidian vault, `01 Projects/AMS ECAL QML/Research Records/` (names in brackets below)._
 
+## 0d. State after 2026-11-15 (EXP-022 gate, EXP-023)
+
+- EXP-022 at 3 mm voxels is UNDECIDABLE: the synthetic gate never recognises a known fractal, with any of the tried revisions (`COMPLETED_WORK.md` 4.9). The real-shower run was not done.
+- **DECIDE: a synthetic resolution scan** (the same gate on finer synthetic voxels, e.g. 1.5 and 0.75 mm) to learn whether sub-millimetre Geant4 scoring would make the question decidable at all, before any new production. Synthetic only; hours of compute.
+- **DECIDE: sub-millimetre core scoring in Geant4** (new production), only if the scan says it would decide.
+- EXP-023: fractal features alone are not more sample- or compute-efficient than conventional ones; the combined gain is matched by the cheaper per-layer baseline. A confirmatory version needs fresh events.
+- GAP: primary texts of Landy-Szalay 1993, Soneira-Peebles 1978 and the integral constraint (Peebles 1980) are not in the library; ask the researcher for the PDFs.
+
 ## 0c. State after 2026-11-13: the fractal question (EXP-020) and the fair baseline (EXP-021)
 
 Researcher's direction, 2026-11-13: Experiment A (are EM showers fractal?) is the priority; stop developing more detailed simulations; prepare tangible results for the physicists' meeting next week; a fractal-specific ML architecture is planned later, so the hypothesis must be proved or disproved. Results and the retraction are in `COMPLETED_WORK.md` 4.8.
