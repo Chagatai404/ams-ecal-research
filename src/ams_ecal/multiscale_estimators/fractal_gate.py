@@ -2,6 +2,17 @@
 
 Protocol: EXP-022 draft (2026-11-13), section 4. Nothing here reads shower data.
 
+KNOWN FAULTS (review 2026-11-23, results/decision_checks/2026-11-23_exp022_gate_review_check.py). Kept as registered;
+fixing them is a new registration.
+
+- ``landy_szalay`` normalises DR with same-position pairs kept but DD and RR without self-pairs. Under the null this
+  gives xi = 2 * sum(p_i^2) in every bin.
+- ``hierarchical`` does not show its nominal slope 3 - D over the fit window, even in an empty box.
+- ``random_catalogue`` draws from the bare envelope, not from the control's own density. This drives xi negative at
+  about 10-30 mm.
+
+Do not read the gate's failure as a resolution limit.
+
 The null is a RANDOM CATALOGUE drawn at continuous positions from a smooth shower envelope and voxelized exactly like the data,
 so the envelope's shape and edges cancel in the Landy-Szalay ratio. It never rearranges an event, so it cannot leak the
 within-ring radial gradient that sank the EXP-020 shell shuffle (Amendment A5).

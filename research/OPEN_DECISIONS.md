@@ -4,11 +4,60 @@ _Consolidated 2026-10-21; updated 2026-10-22 (R-A round, EXP-010, EXP-011 pilot)
 
 _Design and evidence records behind each item are in the Obsidian vault, `01 Projects/AMS ECAL QML/Research Records/` (names in brackets below)._
 
+## 0e. State after the 2026-11-23 status review
+
+The review was done by the agent and covers status, an independent literature pass and a defence brief. It is published as a private claude.ai page, https://claude.ai/artifact/YYdT7XgUEGpTRMyyFD66tQ. Nothing in it is accepted until the researcher decides.
+
+**Correction to 0d.**
+- The EXP-022 gate FAILED, but the cause is NOT isolated, so "undecidable at 3 mm voxels" is withdrawn (`COMPLETED_WORK.md` 4.9 and 7).
+- A review check found three faults in the gate itself:
+  - a normalisation bias;
+  - a planted "known fractal" that does not scale over the window even before voxelisation;
+  - a random catalogue that does not match the control's density.
+- Check: `results/decision_checks/2026-11-23_exp022_gate_review_check.py` (with its `.json`).
+
+**Live blockers, in order.**
+1. **The evaluation sample.** Conventional variables reach AUC 0.998 on the matched simulated subset. TRD tagging of flight data stops working above about 100 GeV (Hashmani 2024, ISS-data section, read in the PDF). Question for the AMS group (0b item 9).
+2. **View mixing in the readout D_q (0b).** Needs a per-view or 3D re-analysis.
+3. **No valid two-point gate.** The 0d resolution scan below would inherit the same faults.
+4. **Particle type is entangled with primary energy** (0b item 3; item 3 below).
+5. **AMS-internal parameters and the official MC** (0b item 5).
+
+**DECIDE (each is the researcher's call; nothing is running).**
+- **A fixed two-point gate, or drop the two-point route.** This is a new registration, about a day of synthetic work. A fixed gate needs:
+  - DR normalised consistently, or the 2 Σp² bias subtracted;
+  - controls whose scaling is verified before voxelisation;
+  - a catalogue drawn from each control's own smoothed density;
+  - replicates passed through `decide`.
+
+  Even fixed, it covers only about one decade (3 mm to about 50 mm), so it can show at best "consistent with scaling", never "fractal" (Malcai et al. 1997).
+- **Direction (review section 5).** The options are not exclusive:
+  - A: a methods-and-null paper;
+  - B: keep the fractal hypothesis behind a fixed gate;
+  - C: move the benchmark to the electron-like proton tail, on a sample the group accepts.
+- **Per-view re-analysis** of the EXP-015/018/019 readout class comparison.
+- **Reproduce or drop** the EXP-020/021 numbers labelled "adversary probe, not reproduced" before anything is presented.
+
+**Record integrity (found 2026-11-23).**
+- Research OS marks the record `realistic-regime-multiscale` as deleted. Section 0 and `COMPLETED_WORK.md` 4.7 cite it for quoted decisions. Only the researcher can restore it, from the workspace menu.
+- The project's claims ledger was empty. The defence practice started on 2026-11-23 enters the headline claims.
+- Three commits on `realistic-regime-pilot` (`11cd297`, `089f685`, `2bf1845`) are not pushed. Pushing is the researcher's call.
+
+**Superseded items in section 1 (kept for history, no longer blocking).**
+- Item 2, the 3D control design: settled by EXP-016, usable at 27-160 mm.
+- Items 4 (energies) and 7 (DECIDE-9): done by EXP-015 and the powered production.
+- Item 5, P5 as registered: re-specified in practice by EXP-023.
+- Item 3, R-A: closed.
+- Item 1 names old branches; the live push question is the one above.
+
 ## 0d. State after 2026-11-15 (EXP-022 gate, EXP-023)
 
-- EXP-022 at 3 mm voxels is UNDECIDABLE: the synthetic gate never recognises a known fractal, with any of the tried revisions (`COMPLETED_WORK.md` 4.9). The real-shower run was not done.
-- **DECIDE: a synthetic resolution scan** (the same gate on finer synthetic voxels, e.g. 1.5 and 0.75 mm) to learn whether sub-millimetre Geant4 scoring would make the question decidable at all, before any new production. Synthetic only; hours of compute.
-- **DECIDE: sub-millimetre core scoring in Geant4** (new production), only if the scan says it would decide.
+- ~~EXP-022 at 3 mm voxels is UNDECIDABLE~~ (withdrawn 2026-11-23, see 0e).
+  - The synthetic gate never recognised a known fractal in any of the tried revisions (`COMPLETED_WORK.md` 4.9).
+  - The review found the gate itself faulty, so the failure is not attributed to resolution.
+  - The real-shower run was not done.
+- **DECIDE: a synthetic resolution scan**: the same gate on finer synthetic voxels, e.g. 1.5 and 0.75 mm. Synthetic only; hours of compute. As specified it would inherit the gate's faults and be uninformative. It is meaningful only after a fixed gate (0e).
+- **DECIDE: sub-millimetre core scoring in Geant4** (new production), only if a fixed gate's scan says it would decide.
 - EXP-023: fractal features alone are not more sample- or compute-efficient than conventional ones; the combined gain is matched by the cheaper per-layer baseline. A confirmatory version needs fresh events.
 - GAP: primary texts of Landy-Szalay 1993, Soneira-Peebles 1978 and the integral constraint (Peebles 1980) are not in the library; ask the researcher for the PDFs.
 
@@ -268,7 +317,7 @@ The agent advises a statistics review of the S1 and S3 tools soon (SV-9); the ot
 - Whether to ask for a citation trace of Ruan 2014 (INSPIRE `refersto:arxiv:1312.7662`) and add the paywalled references to the library.
 - Eligibility count: the 3D rule replaces the 336/572-cell thresholds only if the controls pass; otherwise the 2D thresholds stay (64 of 192 tests testable). After EXP-010 the controls do not pass under all baselines, so the 2D thresholds stay for now.
 - GAP: the Obsidian folder `01 Projects/AMS ECAL QML/Research Records/` cited in the headers of both record files and in `COMPLETED_WORK.md` section 9 was not found in the vault (only `AMS ECAL QML.md` was); the R-A design record survives only in the backup `~/.research-os-backups/ams-ecal-docs-before-consolidation-2026-10-21`. Either copy the records into the vault or correct the pointers.
-- Stale count: `COMPLETED_WORK.md` section 9 gives 916 tests passed on 2026-10-11; the full suite has not been rerun since the inference, benchmark, R-A-round, EXP-010 and seed-check tests were added (1,088 tests are now collected, 2026-10-26).
+- Test count (corrected 2026-11-23): the last full run passed 1,073 tests on 2026-10-21 (`~/pytest_after_docs_consolidation.log`). Tests added later, for EXP-010 onward and EXP-020 to 023, have been run only as subsets. A full rerun is still pending.
 - DONE 2026-11-11: `research/graph/` synced to DEC-014 and EXP-019.
 - Repository `README.md`, `research/README.md`, `MODULE_MAP.md` and `PUBLICATION_ROADMAP.md` were brought up to date on 2026-10-26 (status, results, plan, glossary, missing modules). Keep the README's sections 5 and 6 in step with these two files when they change.
 - Hashmani et al. 2024 (the source of the 200 GeV to 2 TeV and 50 to 70 GeV energies) has not been re-read; the energies are as relayed by the previous agent.

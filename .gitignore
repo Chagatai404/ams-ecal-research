@@ -86,3 +86,8 @@ results/detector_response/*_model.json
 results/detector_response/component_statistics.pkl
 
 data/s3_reread_cache/
+
+# Geant4 realistic-regime batches (about 1.7 GB; regenerate from committed configs)
+data/geant4_realistic_regime_*/
+# Per-event record files, local only (results/em_scaling/README.md); the code regenerates them
+results/em_scaling/*_records.npz
