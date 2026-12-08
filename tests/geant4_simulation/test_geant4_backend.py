@@ -15,6 +15,7 @@ researcher set before the baseline production run (2026-09-29):
 """
 
 import json
+import math
 import subprocess
 import sys
 from math import isnan, log, pi, radians
@@ -127,12 +128,23 @@ output_dir: data/never_written
     return path
 
 
-@pytest.mark.parametrize("path", sorted((ROOT / "configs").glob("geant4_*.yaml")), ids=lambda p: p.name)
-def test_every_existing_configuration_loads_as_the_fixed_regime(path) -> None:
+REALISTIC_CONFIGS = sorted(set((ROOT / "configs").glob("geant4_realistic_regime_*.yaml")) - {REALISTIC_TEMPLATE})
+FIXED_CONFIGS = sorted(set((ROOT / "configs").glob("geant4_*.yaml")) - {REALISTIC_TEMPLATE, *REALISTIC_CONFIGS})
+
+
+@pytest.mark.parametrize("path", REALISTIC_CONFIGS, ids=lambda p: p.name)
+def test_realistic_regime_configurations_load_with_angles_and_energy_bands(path) -> None:
+    pilot = load_pilot_config(path)
+    assert pilot.incidence_distribution == "cos_flux"
+    assert pilot.theta_max_rad == pytest.approx(math.radians(25.0))
+    assert pilot.energy_spectrum_index == 1.0
+    assert all(pilot.energy_band_gev(e) is not None for e in pilot.energies_gev)
+
+
+@pytest.mark.parametrize("path", FIXED_CONFIGS, ids=lambda p: p.name)
+def test_every_fixed_regime_configuration_loads_as_the_fixed_regime(path) -> None:
     if path.name == "geant4_transport.yaml":
         pytest.skip("transport settings, not a pilot configuration")
-    if path == REALISTIC_TEMPLATE:
-        pytest.skip("the realistic-regime template is tested separately")
     pilot = load_pilot_config(path)
     assert pilot.incidence_distribution == "fixed"
     assert pilot.energy_spectrum_index is None
