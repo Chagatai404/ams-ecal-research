@@ -10,6 +10,9 @@ so it explains the failure; it does not turn the check into a pass. One change a
 Depth: mean profile fitted with a gamma shape, layers numbered from 0 and the fit started at layer 2, as in Di Falco (2010) Fig. 18
 (ECAL alone, 2007 beam test: t_max = 3.909 + 1.073 ln E, measured 6-250 GeV). Crespo Fig. 5.48a: 8.851 cm at 250 GeV, inside the full AMS.
 
+READING REVISED 2026-12-11 (researcher): the 0 % is a definition difference in my versions of the AMS variables, not a simulation failure;
+see research/COMPLETED_WORK.md section 4.10. The hit threshold does not explain the 2 cm gap (0.947 at the 39 MeV equivalent).
+
 Run: python 2026-12-08_crespo_failure_diagnosis.py C:/Users/ASUS/ams-ecal-qml/data
 """
 
