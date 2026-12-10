@@ -82,7 +82,7 @@ Researcher's direction, 2026-11-13: Experiment A (are EM showers fractal?) is th
 **Update 2026-11-11.**
 - **Powered production done.** Protons: 6,100 at 0.8-8 TeV. Electrons: 1,100 at 0.4-2 TeV.
 - **EXP-019 (registered 4efe4d15d845e6aa, commit 03cac63) supersedes EXP-018.**
-  - On 448 fresh electrons and 640 protons: **no gain as large as 0.010**, change +0.0012 (-0.0048 to +0.0072), with the controls passing.
+  - On 448 fresh electrons and 640 protons: registered label "no gain as large as 0.010", change +0.0012 (-0.0048 to +0.0072), with the controls passing. **Unverified as of 2026-12-10:** delta_min had no stated basis and the readout D_q mixes the x and y views; redo per view or in 3D before drawing any conclusion.
   - Under photoelectron smearing and fibre saturation (amendment 08f86018f9ec1a6a) the results are inconclusive, leaning toward a small gain.
   - The pooled pilot + fresh secondary is not readable, because its same-class null failed.
 - **Next decisions:** see steps 3-5 below. A new open question: whether multiscale features matter under realistic readout noise, which needs its own powered design.
@@ -113,7 +113,7 @@ Researcher's direction, 2026-11-13: Experiment A (are EM showers fractal?) is th
    - **Still to decide (in the step-2 registration):** whether the powered test may pool the pilot events EXP-018 already looked at, or must use fresh events only. Fresh-only gives about 1.5-3x the current size instead of about 2.5-4x.
    - Also feeds EXP-013 sizing.
 2. **DONE 2026-11-11: powered repeat of the incremental-classifier test (EXP-019, registration 4efe4d15d845e6aa, approved "Approve and run").**
-   - **Primary (fresh, 448 / 640): "no gain as large as delta_min".** Change in log-loss +0.0012, interval -0.0048 to +0.0072; controls pass.
+   - **Primary (fresh, 448 / 640): "no gain as large as delta_min".** Change in log-loss +0.0012, interval -0.0048 to +0.0072; controls pass. **Unverified as of 2026-12-10** (baseless delta_min, view mixing).
    - **Pooled secondary: not readable** (the same-class null failed).
    - **Photoelectron sensitivities:** inconclusive.
    - **Saturation:** run after amendment 1 (hash 08f86018f9ec1a6a, a float32-relative gate tolerance). The gate passes and R3 is inconclusive: -0.0046, -0.0141 to +0.0049.
@@ -121,7 +121,7 @@ Researcher's direction, 2026-11-13: Experiment A (are EM showers fractal?) is th
    - Details in `COMPLETED_WORK.md` 4.7.
 
    The draft record of this step: `~/.research-os-backups/registrations/DRAFT_2026-11-11_exp019_powered_incremental_classifier.txt`.
-   - **Both choices made 2026-11-11 by the researcher.** DECIDE-A: fresh powered events only is primary, with pilot + powered pooled as a secondary. DECIDE-B: smallest gain of interest 0.010 in log-loss.
+   - **Both choices made 2026-11-11 by the researcher.** DECIDE-A: fresh powered events only is primary, with pilot + powered pooled as a secondary. DECIDE-B: smallest gain of interest 0.010 in log-loss (the agent's proposal, chosen for reachability; judged baseless by the researcher on 2026-12-10).
    - **Still needed:** approval of the full text before it is hashed and run.
    - **Counted before drafting**, from the matching keys only, with the EXP-018 standardisation frozen:
 
