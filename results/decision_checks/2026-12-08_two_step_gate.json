@@ -1,0 +1,56 @@
+{
+ "label": "EXPLORATORY; training sample only",
+ "k_alpha": [
+  15.605753520924823,
+  5.117509100076907
+ ],
+ "primary_400_2000": {
+  "electrons": 547,
+  "protons": 686,
+  "protons_interacting": 686,
+  "survivors_median": 29.0,
+  "survivors_range_over_repeats": [
+   22,
+   40
+  ],
+  "survivor_fraction": 0.04227405247813411,
+  "survivors_in_most_repeats": 29,
+  "truth_median": {
+   "survivors": {
+    "first_interaction_depth_mm": 21.52831517624086,
+    "pi0_energy_share": 0.16284000879052896
+   },
+   "all_interacting": {
+    "first_interaction_depth_mm": 67.23565573657275,
+    "pi0_energy_share": 0.18758650519792425
+   }
+  }
+ },
+ "all_energies_as_in_plan": {
+  "electrons": 1356,
+  "protons": 5392,
+  "protons_interacting": 2755,
+  "survivors_median": 138.5,
+  "survivors_range_over_repeats": [
+   110,
+   182
+  ],
+  "survivor_fraction": 0.02568620178041543,
+  "survivors_in_most_repeats": 132,
+  "truth_median": {
+   "survivors": {
+    "first_interaction_depth_mm": 25.9298363811249,
+    "pi0_energy_share": 0.18864912115715834
+   },
+   "all_interacting": {
+    "first_interaction_depth_mm": 68.63029398931431,
+    "pi0_energy_share": 0.1519061491547719
+   }
+  }
+ },
+ "gate": {
+  "threshold": 100,
+  "survivors": 29.0,
+  "passed": false
+ }
+}

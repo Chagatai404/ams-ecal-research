@@ -1,0 +1,44 @@
+# Extra TRAINING electrons for the two-step classifier (researcher's go 2026-12-09: "Okay but make sure it runs."). EXPLORATORY development data.
+# Reason: with the 5 finished training-proton batches, the first-step cut (99 % electron efficiency) rests on only 550 training electrons in
+# 400-2000 GeV, i.e. on the 5-6 lowest-scoring electrons; the surviving-proton count moved from 46 to 85 with the fold split alone
+# (scratchpad interim count, 2026-12-09). Decided BEFORE the final survivor count; that count is reported with and without these electrons.
+# This is more events of the SAME simulation, not a change to it: regime identical to configs/geant4_realistic_regime_pilot_electron.yaml.
+# Training only: never an evaluation set. Only the bands [400,800) and [800,2000) are produced, 4 chunks of 250 events per band; each chunk
+# has its own base seed, and the driver interleaves the bands so a shortened run stays balanced.
+schema_version: 2
+
+particle: e-
+
+energies_gev: [50.0, 100.0, 200.0, 400.0, 800.0]
+
+energy_spectrum:
+  kind: power_law
+  index: 1.0
+  e_max_gev: 2000.0
+
+incidence:
+  distribution: cos_flux
+  # Kounine et al. NIM A 869 (2017) p.111 Sec. 3, p.115 Sec. 4: ECAL angular acceptance 25 degrees.
+  theta_max_deg: 25.0
+
+entry_spot:
+  x_min: -324.0
+  x_max: 324.0
+  y_min: -324.0
+  y_max: 324.0
+gun_z: -1.0
+
+physics:
+  lists: [FTFP_BERT]
+  production_cut: 0.7
+
+samples:
+  u01: {geometry: ams, physics_list: FTFP_BERT, events_per_energy: 250, base_seed: 20276501}
+  u02: {geometry: ams, physics_list: FTFP_BERT, events_per_energy: 250, base_seed: 20276502}
+  u03: {geometry: ams, physics_list: FTFP_BERT, events_per_energy: 250, base_seed: 20276503}
+  u04: {geometry: ams, physics_list: FTFP_BERT, events_per_energy: 250, base_seed: 20276504}
+
+store_fine_prefix_deposits: true
+component_tagging: false
+
+output_dir: data/geant4_realistic_regime_training_electron

@@ -1,0 +1,50 @@
+{
+ "label": "EXPLORATORY",
+ "minimum_survivors": 100,
+ "fold_seed": 20261209,
+ "step1_electron_efficiency": 0.99,
+ "energy_scale_k0_k1": [
+  13.46020808977481,
+  1.422725805066056
+ ],
+ "with_extra_training_electrons": {
+  "electrons": 2329,
+  "protons": 2966,
+  "surviving_protons": 60,
+  "gate_passed": false,
+  "other_fold_seeds": {
+   "1": 63,
+   "2": 65,
+   "3": 62,
+   "4": 65,
+   "5": 70,
+   "6": 56,
+   "7": 65
+  },
+  "other_fold_seeds_min_median_max": [
+   56,
+   65.0,
+   70
+  ]
+ },
+ "pilot_electrons_only": {
+  "electrons": 550,
+  "protons": 2966,
+  "surviving_protons": 108,
+  "gate_passed": true,
+  "other_fold_seeds": {
+   "1": 88,
+   "2": 103,
+   "3": 97,
+   "4": 119,
+   "5": 113,
+   "6": 75,
+   "7": 106
+  },
+  "other_fold_seeds_min_median_max": [
+   75,
+   103.0,
+   119
+  ]
+ }
+}
