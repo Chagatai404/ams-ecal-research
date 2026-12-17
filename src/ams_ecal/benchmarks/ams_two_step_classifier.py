@@ -21,10 +21,22 @@ Rules
   training events are reported so that a difference of a few protons is not read as a gain.
 
 Stress tests, applied to evaluation events with the models and thresholds unchanged
-- proton_core: r3 of protons lowered by 0.027 in every layer (simulation minus flight, digitised from Li et al. Fig. 5a, layer 14, 800-1131 GeV;
-  using it in all layers is our assumption). Energy moves from the three central cells to the rest of the layer in proportion to what is there.
-- electron_core_plus / minus: the same for electrons by 0.006, our measured difference to flight, in both directions.
-- photoelectrons 10 and 5 per MIP; no saturation; threshold 0 and 1 MeV.
+- proton_core_plus / minus: r3 of protons moved by 0.044 in every layer, in both directions. Size (corrected 2026-12-17, before any stress was
+  run): OUR simulation minus ISS flight in layer 14, 800-1131 GeV, for protons that pass step 1: 0.861 +- 0.009 (n = 16) against 0.817 +- 0.002
+  (Li et al. Fig. 5a, digitised). Li et al. count layers from 1 (Fig. 1a caption, "the third layer"), so r3_14 is index 13 here. Their plotted
+  protons have the shape of step-1 survivors, not of all protons (layer 14: sd 0.034, none below 0.7); this is inferred, not stated. In layer 3
+  (Fig. 1a, flight 0.628 +- 0.007) our difference is compatible with zero and AMS's own has the opposite sign of its layer-14 value (-0.04 against
+  +0.03), so one shift for every layer is a simplification and both directions are run. Earlier sizes: 0.030 both ways (2026-12-11, built on a
+  wrong statement that Li et al. do not give their layer numbering) and -0.027 (AMS's own layer-14 difference).
+  Energy moves from the three central cells to the rest of the layer in proportion to what is there.
+- electron_core_plus / minus: the same for electrons by 0.007, the LARGEST of our measured per-bin differences to flight (0.0044-0.0072,
+  Wang et al. Fig. 5a), in both directions. A maximum residual difference as in Fermi-LAT arXiv:1704.07195 Sec. VI (was 0.006, the mean).
+- photoelectrons 10 and 8 per MIP, the two published AMS values (Kounine et al. 2017 p. 111; Cervelli et al., IEEE TNS 57 (2010) 561);
+  no saturation; readout-threshold scan 0.1-1.5 MeV around the nominal 0.5 MeV (the AMS threshold is unpublished), reported as the spread
+  of results as in AMS PRL 113, 221102 and Vagelli 2014 Sec. 4.4 (pp. 109-110: the spread of repeated analyses is the systematic estimate).
+  In the 1-point rule the threshold enters as that spread (RMS of the scan's electron-efficiency shifts); every other stress enters with its
+  own shift (researcher's decision 2026-12-11). A rough statistical part of the scan, sqrt(events changing status) / events, is reported.
+  (Amended 2026-12-11 by the researcher before any stress was run: was 5 p.e. and thresholds 0 and 1 MeV, which had no source.)
 """
 
 from __future__ import annotations
@@ -59,7 +71,9 @@ SATURATION_MEV, THRESHOLD_MEV = 260.0, 0.5
 STEP1_EFFICIENCY, EFFICIENCIES = 0.99, (0.90, 0.65)
 MINIMUM_SURVIVORS = 100
 MAXIMUM_EFFICIENCY_SHIFT = 0.01
-PROTON_CORE_SHIFT, ELECTRON_CORE_SHIFT = 0.027, 0.006
+PROTON_CORE_SHIFT, ELECTRON_CORE_SHIFT = 0.044, 0.007
+PHOTOELECTRONS_PER_MIP = (10.0, 8.0)
+THRESHOLD_SCAN_MEV = (0.1, 0.3, 0.75, 1.0, 1.5)
 EXTRA_WIDTHS = (1, 5, 9, 17)
 BOOTSTRAPS = 20
 THREADS = 2
@@ -250,11 +264,14 @@ def analyse(train_grids: np.ndarray, train_y: np.ndarray, electrons: dict[str, n
 
     nominal = {"e": respond(electrons, seed=1), "p": respond(protons, seed=2)}
     stresses = {
-        "proton_core": {"e": nominal["e"], "p": move_core_energy(nominal["p"], -PROTON_CORE_SHIFT)},
+        "proton_core_plus": {"e": nominal["e"], "p": move_core_energy(nominal["p"], PROTON_CORE_SHIFT)},
+        "proton_core_minus": {"e": nominal["e"], "p": move_core_energy(nominal["p"], -PROTON_CORE_SHIFT)},
         "electron_core_plus": {"e": move_core_energy(nominal["e"], ELECTRON_CORE_SHIFT), "p": nominal["p"]},
         "electron_core_minus": {"e": move_core_energy(nominal["e"], -ELECTRON_CORE_SHIFT), "p": nominal["p"]},
     }
-    for name, options in {"pe10": {"pe_per_mip": 10.0}, "pe5": {"pe_per_mip": 5.0}, "no_saturation": {"saturation": False}, "threshold_0": {"threshold": 0.0}, "threshold_1": {"threshold": 1.0}}.items():
+    options_by_stress = {f"pe{n:g}": {"pe_per_mip": n} for n in PHOTOELECTRONS_PER_MIP} | {"no_saturation": {"saturation": False}}
+    options_by_stress |= {f"threshold_{v:g}": {"threshold": v} for v in THRESHOLD_SCAN_MEV}
+    for name, options in options_by_stress.items():
         stresses[name] = {"e": respond(electrons, seed=1, **options), "p": respond(protons, seed=2, **options)}
 
     def scores(grids: dict[str, np.ndarray], fitted: dict[str, Any]) -> dict[str, dict[str, np.ndarray]]:
@@ -280,7 +297,13 @@ def analyse(train_grids: np.ndarray, train_y: np.ndarray, electrons: dict[str, n
         for name, s in stressed.items():
             t = thresholds[arm][0.90]
             entry["stress"][name] = {"electron_efficiency_shift": float(passing(s[arm]["e"], t).mean() - passing(base[arm]["e"], t).mean()), "protons_passing": int(passing(s[arm]["p"], t).sum())}
-        entry["largest_electron_shift"] = max(abs(v["electron_efficiency_shift"]) for v in entry["stress"].values())
+        scan_names = [f"threshold_{v:g}" for v in THRESHOLD_SCAN_MEV]
+        scan = [entry["stress"][n]["electron_efficiency_shift"] for n in scan_names]
+        entry["threshold_scan_electron_shift_rms"] = float(np.sqrt(np.mean(np.square(scan))))
+        changed = [int((passing(stressed[n][arm]["e"], thresholds[arm][0.90]) != passing(base[arm]["e"], thresholds[arm][0.90])).sum()) for n in scan_names]
+        entry["threshold_scan_statistical_rms"] = float(np.sqrt(np.mean([c / len(base[arm]["e"]) ** 2 for c in changed])))
+        others = [abs(v["electron_efficiency_shift"]) for n, v in entry["stress"].items() if n not in scan_names]
+        entry["largest_electron_shift"] = max([*others, entry["threshold_scan_electron_shift_rms"]])
         entry["useful_by_rule"] = bool(entry["at_0.90"]["passing"] < int(passed["A"][0.90].sum()) and entry["largest_electron_shift"] <= MAXIMUM_EFFICIENCY_SHIFT)
         arms[arm] = entry
 

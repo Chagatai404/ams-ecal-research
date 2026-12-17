@@ -36,7 +36,7 @@ def test_core_shift_changes_r3_by_the_requested_amount_and_keeps_layer_energy() 
     grids = showers(5, 1.0, 9, 1)
     axis = asv.fit_shower_axis(grids, layer_measures_x())
     before = asv.fraction_within_cells(grids, axis, 3)
-    for shift in (-0.027, 0.006):
+    for shift in (-t.PROTON_CORE_SHIFT, t.ELECTRON_CORE_SHIFT):
         moved = t.move_core_energy(grids, shift)
         np.testing.assert_allclose(moved.sum(2), grids.sum(2))
         np.testing.assert_allclose(asv.fraction_within_cells(moved, axis, 3), before + shift, atol=1e-9)
