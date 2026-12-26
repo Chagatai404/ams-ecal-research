@@ -137,7 +137,7 @@ tests/                      unit and control tests, same folders as the source
 configs/                    geometry and simulation settings
 notebooks/                  00 to 08: step-by-step explanations of the finished models
 results/                    tables, figures and the scripts of individual checks
-research/                   research log, data manifest, sealed-sample records
+research/                   research log, research graph, data manifest, sealed-sample records
 docs/                       description of the current work
 ```
 

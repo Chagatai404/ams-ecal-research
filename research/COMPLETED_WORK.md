@@ -2,7 +2,7 @@
 
 The full record of results, registered tests, decisions and corrections. It is long and detailed; for an overview read the repository [`README.md`](../README.md), and for the current work [`docs/REFERENCE_CLASSIFIER.md`](../docs/REFERENCE_CLASSIFIER.md).
 
-_Consolidated 2026-10-21 from `STATE.md`, `DECISIONS.md`, `RESEARCH_PLAN.md` and 55 dated plans and reviews, which were then removed. Entries below still mention `OPEN_DECISIONS.md`, `PUBLICATION_ROADMAP.md`, `CHAOS_FRACTALS_QML.md`, `MODULE_MAP.md`, `NAMES.md` and `research/graph/`. These were removed on 2026-12-27 and can be read in the git history at commit `b15d554`._
+_Consolidated 2026-10-21 from `STATE.md`, `DECISIONS.md`, `RESEARCH_PLAN.md` and 55 dated plans and reviews, which were then removed. Entries below still mention `OPEN_DECISIONS.md`, `PUBLICATION_ROADMAP.md`, `CHAOS_FRACTALS_QML.md`, `MODULE_MAP.md` and `NAMES.md`. These were removed on 2026-12-27 and can be read in the git history at commit `b15d554`._
 
 _The originals are kept in three places: the git tag `docs-before-consolidation-2026-10-21`, a backup in `~/.research-os-backups/ams-ecal-docs-before-consolidation-2026-10-21` (with a SHA-256 list), and the Obsidian vault folder `01 Projects/AMS ECAL QML/Research Records/` (evidence and design records)._
 
@@ -261,7 +261,7 @@ Pre-stated adoption rules for the electron lateral extensions and the R-A fit ru
 
 ## 6. Accepted decisions (summary)
 
-Decisions are the researcher's, in their own words where recorded. Record IDs (DEC-, EXP-, H-, RQ-) label decisions, experiments, hypotheses and questions.
+Decisions are the researcher's, in their own words where recorded. Record IDs (DEC-, EXP-, H-, RQ-) label decisions, experiments, hypotheses and questions; each has a short record in `research/graph/`, except RQ-001 (section 1).
 
 **Program and scope**
 - 2026-09-21 First publication is the multiscale study; FastMC is a smooth control; QML downstream (DEC-002).

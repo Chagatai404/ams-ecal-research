@@ -9,7 +9,7 @@ Before substantial work:
 1. Read `README.md` and `docs/REFERENCE_CLASSIFIER.md` (current direction and status).
 2. Read `RESEARCH_PROTOCOL.md`.
 3. Read the relevant sections of `research/COMPLETED_WORK.md` (results, registered tests, decisions, corrections). Do this every session, unprompted, before answering anything about status or plans.
-4. Use `graphify query` for code and relationship questions.
+4. Read the relevant records in `research/graph/` (questions, hypotheses, experiments, decisions) and use `graphify query` for code and relationship questions.
 5. Inspect the relevant source, tests, notebook, and configuration files.
 6. Use the installed research skills when appropriate.
 
