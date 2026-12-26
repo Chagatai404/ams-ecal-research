@@ -6,12 +6,21 @@ This repository is a human-led scientific research project.
 
 Before substantial work:
 
-1. Read `RESEARCH_PROTOCOL.md`.
-2. Read `research/COMPLETED_WORK.md` (what has been done, tested and decided, with evidence labels).
-3. Read `research/OPEN_DECISIONS.md` (what is waiting for the researcher, and the plan to the benchmarks).
-4. Read the records in `research/graph/`; use `graphify query` for code and relationship questions. Do this every session, unprompted, before answering anything about status or plans.
+1. Read `README.md` and `docs/REFERENCE_CLASSIFIER.md` (current direction and status).
+2. Read `RESEARCH_PROTOCOL.md`.
+3. Read the relevant sections of `research/COMPLETED_WORK.md` (results, registered tests, decisions, corrections). Do this every session, unprompted, before answering anything about status or plans.
+4. Use `graphify query` for code and relationship questions.
 5. Inspect the relevant source, tests, notebook, and configuration files.
-6. Use installed Scientific Research OS skills when appropriate.
+6. Use the installed research skills when appropriate.
+
+## Documents
+
+Documents in this repository are written for human readers. Keep them few, short and current.
+
+- Update an existing document instead of adding one. Do not commit plans, session notes, hand-offs or generated inventories.
+- When the direction or status changes, update `README.md` and `docs/REFERENCE_CLASSIFIER.md` together.
+- Record results and corrections in `research/COMPLETED_WORK.md`.
+- The repository is public: internal plans stay out of it.
 
 ## Authority
 
@@ -181,27 +190,16 @@ When literature determines a scientific implementation:
 7. obtain human approval;
 8. only then implement.
 
-For the current multifractal direction:
+For the current direction, the reference classifier:
 
-1. learn/verify the mathematics;
-2. define estimators;
-3. validate estimators on controlled cases;
-4. characterize electron/proton showers;
-5. control energy and geometry;
-6. quantify uncertainty;
-7. compare with conventional observables;
-8. only then design specialized ML/QML architectures.
+1. check each variable definition against the published source;
+2. train and check the reference before adding any variable;
+3. add one group of variables at a time, on the same events and settings;
+4. give every threshold and stress size a stated basis, or ask the researcher;
+5. keep the evaluation sample closed until the researcher approves its single use;
+6. only then consider specialized ML/QML architectures.
 
-For the stochastic generation stochastic FastMC work:
-
-1. probe the researcher's current understanding;
-2. identify missing prerequisites;
-3. independently review the external shower-fluctuation literature;
-4. independently verify implementation-affecting claims;
-5. reconcile external evidence with the deterministic FastMC;
-6. formulate the stochastic physical model;
-7. obtain human approval;
-8. only then begin implementation.
+The multiscale study and the fast simulation are paused. Do not resume them without the researcher's decision.
 
 ## Secrets
 

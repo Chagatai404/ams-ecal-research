@@ -1,7 +1,7 @@
 [project]
 name = "ams-ecal-qml"
 version = "0.3.0"
-description = "Physics-informed simulation and QML classification of AMS-02 ECAL events."
+description = "Electron/proton separation with the AMS-02 ECAL: Geant4 simulation and a reference classifier built from published shower variables."
 requires-python = ">=3.14,<3.15"
 dependencies = [
     "numpy>=2.5.1,<3",

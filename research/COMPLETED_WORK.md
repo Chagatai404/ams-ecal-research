@@ -1,6 +1,8 @@
-# What has been done
+# Research log
 
-_Consolidated 2026-10-21 from `STATE.md`, `DECISIONS.md`, `RESEARCH_PLAN.md` and 55 dated plans and reviews, which were then removed. The companion file is `OPEN_DECISIONS.md` (what is waiting for the researcher and what is planned next)._
+The full record of results, registered tests, decisions and corrections. It is long and detailed; for an overview read the repository [`README.md`](../README.md), and for the current work [`docs/REFERENCE_CLASSIFIER.md`](../docs/REFERENCE_CLASSIFIER.md).
+
+_Consolidated 2026-10-21 from `STATE.md`, `DECISIONS.md`, `RESEARCH_PLAN.md` and 55 dated plans and reviews, which were then removed. Entries below still mention `OPEN_DECISIONS.md`, `PUBLICATION_ROADMAP.md`, `CHAOS_FRACTALS_QML.md`, `MODULE_MAP.md`, `NAMES.md` and `research/graph/`. These were removed on 2026-12-27 and can be read in the git history at commit `b15d554`._
 
 _The originals are kept in three places: the git tag `docs-before-consolidation-2026-10-21`, a backup in `~/.research-os-backups/ams-ecal-docs-before-consolidation-2026-10-21` (with a SHA-256 list), and the Obsidian vault folder `01 Projects/AMS ECAL QML/Research Records/` (evidence and design records)._
 
@@ -21,9 +23,11 @@ Nothing in this file is called "validated". The sealed Geant4 sets are unopened.
 
 ## 1. The project in one page
 
-**Question (RQ-001).** To what extent do electron/positron and proton showers show discriminative multiscale spatial structure, how much of it survives AMS-02 ECAL-like readout, and what does it add beyond conventional calorimetric observables and standard machine learning?
+**Current direction (December 2026).** The project now builds a reference classifier from published AMS shower variables and asks which further variables add information to it (section 4.11). The question, program order and scope below describe the multiscale study that came first.
 
-**Program order (accepted).** Establish shower structure, test detector survival, quantify information content, classical ML benchmarks, and only then QML. Paper 1 is the multiscale shower-information study; FastMC is a smooth control; QML is downstream (Paper 2).
+**Original question (RQ-001).** To what extent do electron/positron and proton showers show discriminative multiscale spatial structure, how much of it survives AMS-02 ECAL-like readout, and what does it add beyond conventional calorimetric observables and standard machine learning?
+
+**Original program order (accepted 2026-09-21).** Establish shower structure, test detector survival, quantify information content, classical ML benchmarks, and only then QML. Paper 1 is the multiscale shower-information study; FastMC is a smooth control; QML is downstream (Paper 2).
 
 **Scope (researcher, 2026-10-10).** (1) Does a fractal feature exist and survive the readout; (2) efficiency in all three senses (sample efficiency, model/compute efficiency, electron selection at fixed rejection) together with information beyond conventional features; (3) fractal-inspired CNN and vision-transformer architectures (gated candidates, not yet in the roadmap papers); (4) detector effects (R-A sampling response and R-B instrumental effects).
 
@@ -138,7 +142,7 @@ Research OS record `realistic-regime-multiscale` holds the full plans, decisions
     - The θ ≤ 12° stratum is not testable (38 and 42 events).
   - **Reading.** The EXP-015 D1/D2 difference at equal cells and energy is, in this subset, probably already carried by width, core fraction and the longitudinal profile. This is not a demonstration of "no information": the sample is small and dominated by TeV events, the baseline is near ceiling (AUC 0.994), and the interval excludes only gains larger than about 0.0065 in log-loss (a gain is minus the change, so the lower limit -0.0065 bounds it). A smaller gain is still possible.
   - **Where.** Code `src/ams_ecal/benchmarks/incremental_multiscale_classifier.py`; results `results/realistic_regime/exp018_incremental_classifier/`.
-- **Powered realistic production (2026-11-09/10, DONE).** Protons: 6,100 at 0.8-8 TeV. Electrons: 1,100 at 0.4-2 TeV. Same regime as the EXP-015 pilot; details in `OPEN_DECISIONS.md` section 0.
+- **Powered realistic production (2026-11-09/10, DONE).** Protons: 6,100 at 0.8-8 TeV. Electrons: 1,250 at 0.4-2 TeV (corrected 2026-12-27, see section 7). Same regime as the EXP-015 pilot.
 - **EXP-019 powered incremental classifier** (registration 4efe4d15d845e6aa, approved 2026-11-11; EXPLORATORY).
   - **Design.** As EXP-018, but on fresh powered events only (researcher's choice), with the EXP-018 standardisation frozen as constants. The smallest gain of interest is delta_min = 0.010 in log-loss (agent's proposal: about 12% of EXP-018's baseline and reachable at the projected half-width; alternatives 0.005 unreachable, 0.020 weak; no physical basis). New seed 20261111.
   - **Primary sample.** Fresh hard subset of 448 electrons and 640 interacting protons. The median matched proton-to-electron primary-energy ratio is 3.15.
@@ -213,7 +217,16 @@ Both registered before any run on shower data (`~/.research-os-backups/registrat
 - **What ran (EXPLORATORY, existing events).** The four-cut electron selection of Crespo Roces (2013) applied to our 200 GeV Geant4 electrons. Stop rule fixed before the run: more than 10 points from the published 86.53 % (180 GeV test beam, Table 7.1, no E/p) means "our version of the cuts is wrong". Result: 0 %, the stop rule fired, protons not interpreted. Script and output `results/decision_checks/2026-12-08_crespo_cuts_on_our_events.{py,json}`.
 - **Diagnosis (post hoc).** Almost all of the gap is in the 2 cm energy fraction. Crespo defines it as the energy in a 2 cm radius cylinder (cut 0.955-0.957). Ours is 0.934, and 0.947 at the 39 MeV hit threshold, against 0.987 published, so the hit threshold does not explain the gap (scan 0.1-1.5 MeV, 0 % pass throughout). Within 3 cm ours is 0.959-0.969, flight about 0.967 (Vagelli). With a 3 cm window, the AMS leakage slope 3.44 instead of my pooled fit (4.5), and reconstructed energy per hit: 77 % (81 % without saturation), against 80-86.5 % published. Our shower maximum sits about 1 cm deeper (not a definition issue; material above the ECAL untested). Script `results/decision_checks/2026-12-08_crespo_failure_diagnosis.py`.
 - **Reading (researcher, 2026-12-11).** The 0 % reflects my versions of the AMS variables (window, leakage calibration, energy per hit), not a failure of the simulation. This matches the stop rule's own wording. It is reported as a definition difference, not as "failed". The corrections were chosen after seeing the result, so this is not a pass either. A confirming run would fix them in advance and use new electrons. The Energy3C[0] computation in the AMS software is still unknown.
-- The other checks of the two-step reference-classifier work (step 1 survival, survivor physics, the step-2 gate) are in `results/decision_checks/2026-12-08_*` and `2026-12-10_*` and not yet summarised here. The neutral-pion share there counts only first-interaction products; a recount over all generations is planned after the 2026-12-11 talk.
+
+### 4.11 Two-step reference classifier, first step (2026-12-08 to 2026-12-10)
+
+All EXPLORATORY, training events only. The method, variables, samples and rules are described in [`docs/REFERENCE_CLASSIFIER.md`](../docs/REFERENCE_CLASSIFIER.md); code `src/ams_ecal/benchmarks/ams_two_step_classifier.py`.
+
+- **Pilot count (2026-12-08).** 29 of 686 protons between 400 and 2000 GeV survive the first step at 99% electron efficiency (22 to 40 over repeats), below the minimum of 100 (a project choice without an external basis). With a corrected energy scale the count is 26 to 28. `results/decision_checks/2026-12-08_two_step_gate.json`, `2026-12-08_two_step_gate_energy_check.json`.
+- **Additional training events (2026-12-08 to 12-10).** 12,000 protons (400-4000 GeV) and 2,000 electrons (400-2000 GeV), same simulation as the pilot, new seeds.
+- **Final count (2026-12-10): the minimum is not reached.** 2,329 electrons and 2,966 protons in the range, 60 survivors (56 to 70 with seven other fold seeds). With the 550 pilot electrons alone: 108, but 75 to 119 over the other seeds, because the cut then rests on 5 to 6 electrons. The second step was not trained and the evaluation sample was not opened with this classifier. `results/decision_checks/2026-12-10_step2_survivor_count.json`.
+- **Who survives.** Median depth of the first interaction 21 mm against 61 mm for the other interacting protons (one-sided Mann-Whitney p = 8e-17). Median neutral-pion share 0.24 against 0.20 (p = 0.06), so a larger share is not established. The share counts only products of the first interaction. `results/decision_checks/2026-12-10_step1_survivor_physics.json`.
+- **Stress sizes corrected (2026-12-17), before any stress was run.** Proton core fraction +-0.044, from our own simulation against flight data in one layer; an earlier size rested on a misread layer numbering. The history is in the module docstring.
 
 ## 5. Registered tests
 
@@ -248,7 +261,7 @@ Pre-stated adoption rules for the electron lateral extensions and the R-A fit ru
 
 ## 6. Accepted decisions (summary)
 
-Decisions are the researcher's, in their own words where recorded. Record IDs (DEC-, EXP-, H-) refer to the machine-readable graph in `research/graph/`.
+Decisions are the researcher's, in their own words where recorded. Record IDs (DEC-, EXP-, H-, RQ-) label decisions, experiments, hypotheses and questions.
 
 **Program and scope**
 - 2026-09-21 First publication is the multiscale study; FastMC is a smooth control; QML downstream (DEC-002).
@@ -278,6 +291,8 @@ Decisions are the researcher's, in their own words where recorded. Record IDs (D
 **Detector, geometry and conventions (facts and conventions used as constants).** Origin at the front-face centre, +z into the ECAL; 648 x 648 mm, 166.5 mm deep, 17 X0, 9 superlayers, 18 readout layers, 72 cells per layer, 9 mm pitch; the 18 x 72 image is a stack of alternating one-dimensional views, not a 72 x 72 plane; one canonical `ECALEvent` for FastMC and Geant4; geometry kept separate from detector response. See `configs/geometry.yaml`.
 
 ## 7. Corrections of earlier statements (kept for honesty)
+
+- 2026-12-27: the powered realistic production holds 1,250 electrons (counted in the event files), not 1,100 as recorded before. EXP-019 is not affected: it reports the events it selected from the files.
 
 - 2026-11-23: EXP-022 "UNDECIDABLE at 3 mm voxels", and the reading that voxel size rather than the estimator limits the test, are withdrawn. The gate failed by its rule, but a review check found a DR normalisation bias, a planted control that does not show its nominal scaling, and a mismatched random catalogue (section 4.9). The cause of the failure is not isolated.
 
@@ -317,12 +332,26 @@ Decisions are the researcher's, in their own words where recorded. Record IDs (D
 
 | what | where |
 |---|---|
-| Source code, grouped by role | `src/ams_ecal/` (module guide: `research/MODULE_MAP.md`, name translations: `research/NAMES.md`) |
+| Source code, grouped by role | `src/ams_ecal/` (each module starts with a description; old labels: section 10) |
 | Tests | `tests/` (mirrors the source tree); last full pass 1,073 on 2026-10-21 (`~/pytest_after_docs_consolidation.log`); tests added since then were run as subsets only; full rerun pending |
 | Results (JSON, CSV, figures) | `results/` |
 | Decision-check scripts and their outputs | `results/decision_checks/` |
 | Data manifest | `research/data_manifest.json`; sealed sets: `research/sealed/` |
-| Machine-readable research graph (questions, hypotheses, experiments, decisions) | `research/graph/` |
-| Publication roadmap, chaos/fractal/QML note | `research/PUBLICATION_ROADMAP.md`, `research/CHAOS_FRACTALS_QML.md` |
 | Evidence and design records (literature verification, R-A design, proton dependency analysis, program redesign review, reviewer round 1) | Obsidian `01 Projects/AMS ECAL QML/Research Records/` |
 | Everything removed on 2026-10-21 | git tag `docs-before-consolidation-2026-10-21`; backup `~/.research-os-backups/ams-ecal-docs-before-consolidation-2026-10-21` |
+
+## 10. Old labels
+
+Some directories, configuration comments and earlier entries keep labels that are no longer used.
+
+| Old label | Meaning |
+|---|---|
+| Block 0 to Block 5 | Notebooks 00 to 06: geometry, tracking, cell mapping, event format, mean shower profiles |
+| Block 6A | Stochastic electron generator (notebook 07) |
+| Block 6B, `results/block6b/`, `proton_6b` | Fast proton model |
+| Slice 1, Slice 2 (electrons) | Longitudinal and lateral parts of the electron generator |
+| Slice 0 to Slice 7 (protons) | Steps of the proton model: dependency analysis, interaction draw, crossing protons, interacting protons (3 to 5), final validation, alternative physics list |
+| S0 to S8, SV-1 to SV-10 | Steps and validity checks of the October 2026 program redesign |
+| R-A, R-B | Detector response: deposit to fibre energy, and instrumental effects |
+| P1 to P5, DECIDE-1 to DECIDE-9 | Planned endpoints and open decisions of the multiscale study |
+| G-train | Large development samples |

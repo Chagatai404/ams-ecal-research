@@ -11,7 +11,7 @@ separate throughout:
             baseline, with per-layer lateral information but no multiscale structure.
 - B1        B0+, plus per (view, depth-half) concentration C(s*) at ONE scale (4 columns). s* in {9, 18, 36, 72 mm} is chosen on
             a held-out calibration half of the hard subset (never the half used for the primary comparison), as the project
-            already does for other thresholds (OPEN_DECISIONS.md: "choose the threshold on a separate calibration sample").
+            already does for other thresholds (project rule: "choose the threshold on a separate calibration sample").
 - B2        B0+, plus concentration C(s) at all four scales (16 columns): the multiscale set.
 - B2-perm   B0+, plus the 16 B2 columns permuted across events (negative control).
 
